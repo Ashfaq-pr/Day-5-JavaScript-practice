@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+        }
+        input {
+            padding: 10px;
+            width: 200px;
+            font-size: 16px;
+        }
+        button {
+            padding: 8px;
+            margin-left: 10px;
+            cursor: pointer;
+        }
+        li {
+            margin: 10px 0;
+            font-size: 18px;
+        }
+         li button {
+            margin-left: 20px;
+            padding: 5px 10px;
+            background-color: red;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        .clear-btn {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+            .clear-btn:hover {
+                background-color: #0056b3;
+            }
+            
+    </style>
+</head>
+<body>
+    
+    <h1 id="taskTitle">My Daily Tasks</h1>
+
+    <input type="text" id="taskInput" placeholder="Enter a task">
+    <button id="addTaskBtn">Add Task</button>
+
+    <ul id="taskList"></ul>
+
+
+    <script>
+        const taskInput = document.querySelector("#taskInput");
+        const addTaskBtn = document.querySelector("#addTaskBtn");
+        const taskList = document.querySelector("#taskList");
+        const title = document.querySelector("#taskTitle");
+
+        function updateCount() {
+                    const count = taskList.children.length;
+                    title.innerText = `My Daily Tasks (${count})`;
+                }
+
+        addTaskBtn.addEventListener("click", function() {
+            const task = taskInput.value.trim();
+
+            title.style.color = "green";
+
+            if (task === "") {
+                alert ("Please enter a task!");
+                return;
+            }
+
+            // Create a new list item for the task
+            const listItem = document.createElement("li");
+            listItem.innerText = task;
+
+
+            // Create a delete button for the task
+            const deleteBtn = document.createElement("button");
+            deleteBtn.innerText = "Delete";
+
+            // Add an event listener to the delete button to remove the task from the list
+            deleteBtn.addEventListener("click", function(event) {
+                event.stopPropagation(); // Prevent the click event from bubbling up to the list item
+                taskList.removeChild(listItem);
+                updateCount();
+            })
+
+            listItem.addEventListener("click", function() {
+                listItem.style.textDecoration = "line-through"; 
+            })
+
+            // Enter key event listener for the input field to add task on pressing Enter key
+            taskInput.addEventListener("keydown", function(event) {
+                if (event.key === "Enter") {
+                    addTaskBtn.click(); 
+                }
+            })
+
+            // Append the delete button to the list item and the list item to the task list
+            listItem.append(deleteBtn);
+            taskList.append(listItem);
+            updateCount();
+            taskInput.value = "";  
+            
+        })
+
+        // Add clear all tasks button
+        const clearAllBtn = document.createElement("button");
+        clearAllBtn.innerText = "Clear All Tasks";
+        clearAllBtn.classList.add("clear-btn"); 
+        
+        clearAllBtn.addEventListener("click", function() {
+            taskList.innerHTML = "";
+            updateCount();
+        });
+        document.body.appendChild(clearAllBtn);
+
+        
+    </script>
+
+</body>
+</html>

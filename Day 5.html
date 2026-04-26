@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM Manipulation</title>
+
+    <style>
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            font-size: 16px;
+        }
+        h3 {
+            color: purple;
+            background-color: lightyellow;
+        }
+    </style>
+</head>
+<body>
+    <h1 id="title">Deepen DOM Knowledge</h1>
+    <p>This is a simple paragraph to demonstrate DOM manipulation.</p>
+    <button id="btn">Click Me</button>
+    <button id="btn2">Add Sentence</button>
+    <br>
+    <input type="text" id="nameInput" placeholder="Create a user">
+    <button id="btn3">Create User</button>
+
+
+    <script>
+        // Accessing the DOM
+        const heading = document.querySelector('#title');
+        heading.innerHTML = 'DOM Manipulation Examples';
+
+        const button = document.querySelector("#btn");
+        button.addEventListener("click", function() {
+            button.innerHTML = "Clicked!";
+            console.log("Button was clicked!");
+            heading.style.color = "green";
+            heading.style.backgroundColor = "lightgray";
+            button.style.color = "blue";
+        })
+
+        const addButton = document.querySelector("#btn2");
+        addButton.addEventListener("click", function() {
+            const newParagraph = document.createElement('p');
+            newParagraph.innerText = "Pls add more sentences to this page!";
+            document.body.appendChild(newParagraph);    
+            addButton.style.color = "red";
+        })
+
+        let input = document.querySelector("#nameInput");
+
+        const createUserButton = document.querySelector("#btn3");
+        createUserButton.addEventListener("click", function() {
+            let name = input.value;
+            const newUser = document.createElement("h3");
+            newUser.innerText = `New user created: ${name}`;
+            document.body.appendChild(newUser);
+            createUserButton.style.color = "green";
+            const newPara = document.createElement("p");
+            newPara.innerText = `Welcome, ${name}! \nYour account has been successfully created.`;
+            document.body.appendChild(newPara);
+        })
+    </script>
+</body>
+</html>
